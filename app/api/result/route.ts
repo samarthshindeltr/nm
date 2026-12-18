@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { get } from '@vercel/blob'
 
 export const runtime = 'nodejs'
 
@@ -60,6 +61,18 @@ export async function POST(request: Request) {
   }
 
   try {
+    const blob = await get('sem3-result.pdf', { access: 'private', useCache: false })
+    if (blob?.statusCode === 200 && blob.stream) {
+      return new Response(blob.stream, {
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': 'inline; filename="NMIET-Sem-3-Result.pdf"',
+          'Cache-Control': 'private, no-store, max-age=0',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      })
+    }
+
     const pdfPath = path.join(process.cwd(), 'private-results', 'sem3-result.pdf')
     const pdf = await readFile(pdfPath)
     return new Response(pdf, {

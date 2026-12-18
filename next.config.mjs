@@ -6,9 +6,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  outputFileTracingIncludes: {
-    '/api/result': ['./private-results/sem3-result.pdf'],
-  },
   async headers() {
     return [
       {
