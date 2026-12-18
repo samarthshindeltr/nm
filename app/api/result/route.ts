@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   }
 
   if (!matchesExpected(prn, expectedPrn) || !matchesExpected(motherName, expectedMotherName)) {
-    return jsonError('Invalid details. Please enter the correct PRN and mother’s name.', 401)
+    return jsonError('Result lookup is not configured. Please contact the administrator.', 401)
   }
 
   try {
